@@ -1,10 +1,11 @@
+import os
 from fastapi import FastAPI
 from sqlalchemy import create_engine, text
 
 app = FastAPI()
 
 engine = create_engine(
-    "postgresql+psycopg2://analyst:changeme@db:5432/pokemon"
+    os.environ["DATABASE_URL"]
 )
 
 @app.get("/")
